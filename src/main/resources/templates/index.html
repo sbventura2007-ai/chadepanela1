@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S & E | Chá de Panela</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F9F8F6;
+            --primary-color: #2C2C2C;
+            --accent-color: #C5A059;
+            --title-font: 'Playfair Display', serif;
+            --body-font: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            font-family: var(--body-font);
+            scroll-behavior: smooth;
+        }
+
+        /* Topo com Foto de Fundo (Pré-Wedding) */
+        .hero-banner {
+            height: 85vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+            url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .brand-monogram {
+            font-family: var(--title-font);
+            letter-spacing: 8px;
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: var(--title-font);
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--title-font);
+            font-style: italic;
+            color: #f1e5cb;
+            font-size: 1.5rem;
+        }
+
+        /* Menu Fixo */
+        .navbar-luxury {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .nav-link {
+            color: var(--primary-color) !important;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            padding: 10px 15px !important;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        /* Títulos das Seções */
+        .section-title {
+            font-family: var(--title-font);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 1px;
+            background: var(--accent-color);
+            margin: 15px auto 0;
+        }
+
+        /* Avisos de Preferências */
+        .palette-banner {
+            background: #ffffff;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .color-badge {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+            border: 1px solid #ccc;
+        }
+
+        /* Cards de Presentes */
+        .card-gift {
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            background: #ffffff;
+            border-radius: 0px;
+            transition: all 0.3s ease;
+        }
+
+        .card-gift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            border-color: var(--accent-color);
+        }
+
+        .btn-gold {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 0px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .mbway-box {
+            background: #ffffff;
+            border: 2px dashed var(--accent-color);
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero-banner">
+    <div class="px-3">
+        <div class="brand-monogram mb-2">S & E</div>
+        <h1 class="hero-title mb-2">Samuel & Emilly</h1>
+        <p class="hero-subtitle mb-4">Chá de Panela</p>
+        <a href="#presentes" class="btn btn-gold px-5 py-3 mt-2">Ver Lista de Presentes</a>
+    </div>
+</header>
+
+<nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand-monogram fs-4" href="#">S & E</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav gap-3">
+                <li class="nav-item"><a class="nav-link" href="#presentes">Lista de Presentes</a></li>
+                <li class="nav-item"><a class="nav-link" href="#cotas-mbway">Cotas MB WAY</a></li>
+                <li class="nav-item"><a class="nav-link" href="#rsvp">Confirmar Presença</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4" th:if="${param.sucesso}">
+    <div class="alert alert-success rounded-0 text-center border-0 shadow-sm" th:if="${param.sucesso[0] == 'reserva'}">
+        <i class="fa-solid fa-check-circle me-1"></i> Muito obrigado! O seu presente/cota foi reservado com sucesso.
+    </div>
+    <div class="alert alert-success rounded-0 text-center border-0 shadow-sm" th:if="${param.sucesso[0] == 'rsvp'}">
+        <i class="fa-solid fa-heart me-1"></i> Presença confirmada! Estamos ansiosos para te receber.
+    </div>
+</div>
+
+<section id="presentes" class="section-padding container">
+    <h2 class="section-title">Lista de Presentes</h2>
+
+    <div class="palette-banner mx-auto" style="max-width: 750px;">
+        <p class="mb-1 text-uppercase fw-bold small tracking-widest" style="color: var(--accent-color);">
+            <i class="fa-solid fa-circle-info me-1"></i> Preferência de Cores para a Casa
+        </p>
+        <p class="mb-0 text-muted small">
+            Para manter a nossa cozinha em harmonia, pedimos a gentileza de escolher os itens nas cores:
+            <strong><span class="color-badge" style="background: #E8DCC4;"></span>Bege</strong>,
+            <strong><span class="color-badge" style="background: #1A1A1A;"></span>Preto</strong> ou
+            <strong><span class="color-badge" style="background: #D3D3D3;"></span>Inox</strong>.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4" th:each="gift : ${presentesFisicos}">
+            <div class="card card-gift h-100 p-3">
+                <img th:src="${gift.imageUrl}" class="card-img-top" alt="Presente" style="height: 230px; object-fit: cover;">
+                <div class="card-body d-flex flex-column text-center p-3">
+                    <h5 class="fw-bold mb-2" style="font-family: var(--title-font);" th:text="${gift.name}">Nome do Presente</h5>
+                    <p class="text-muted small flex-grow-1" th:text="${gift.description}">Descrição do item.</p>
+
+                    <div class="mt-4">
+                        <div th:if="${gift.reserved}" class="p-2 border text-muted small fst-italic">
+                            <i class="fa-solid fa-heart me-1" style="color: var(--accent-color);"></i>
+                            Escolhido por <strong th:text="${gift.reservedBy}">Alguém</strong>
+                        </div>
+
+                        <button th:unless="${gift.reserved}" class="btn btn-gold w-100" data-bs-toggle="modal" th:data-bs-target="'#modalGift' + ${gift.id}">
+                            Escolher Presente
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" th:id="'modalGift' + ${gift.id}" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content p-4 rounded-0">
+                        <div class="modal-header border-0 pb-0">
+                            <h5 class="modal-title fw-bold" style="font-family: var(--title-font);" th:text="'Presentear: ' + ${gift.name}"></h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <form action="/reservar" method="post">
+                            <div class="modal-body py-4">
+                                <input type="hidden" name="giftId" th:value="${gift.id}">
+                                <div class="mb-3">
+                                    <label class="form-label small text-uppercase fw-bold">Seu Nome Completo</label>
+                                    <input type="text" name="nome" class="form-control rounded-0" placeholder="Ex: Maria Silva" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small text-uppercase fw-bold">Mensagem para os Noivos</label>
+                                    <textarea name="mensagem" class="form-control rounded-0" rows="3" placeholder="Escreva um recado carinhoso..."></textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-0 pt-0">
+                                <button type="submit" class="btn btn-gold w-100">Confirmar Presente</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="cotas-mbway" class="bg-white section-padding border-top border-bottom">
+    <div class="container">
+        <h2 class="section-title">Contribuição em Dinheiro (Cotas MB WAY)</h2>
+        <p class="text-center text-muted mb-4 mx-auto" style="max-width: 650px;">
+            Se preferir nos presentear com um valor via MB WAY para a nossa Lua de Mel ou projetos do lar, escolha uma das cotas bem-humoradas abaixo!
+        </p>
+
+        <div class="mbway-box text-center mb-5 mx-auto" style="max-width: 600px;">
+            <div class="fs-5"><i class="fa-solid fa-mobile-screen-button me-2" style="color: var(--accent-color);"></i><strong>Número MB WAY:</strong> <span class="fw-bold">+351 9XX XXX XXX</span></div>
+            <div class="text-muted small mt-1"><strong>Titular:</strong> Samuel & Emilly</div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4" th:each="cota : ${cotasMbway}">
+                <div class="card card-gift h-100 p-3">
+                    <img th:src="${cota.imageUrl}" class="card-img-top" alt="Cota MB WAY" style="height: 200px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column text-center p-3">
+                        <h5 class="fw-bold mb-2" style="font-family: var(--title-font);" th:text="${cota.name}">Nome da Cota</h5>
+                        <p class="text-muted small flex-grow-1" th:text="${cota.description}">Descrição</p>
+
+                        <div class="mt-4">
+                            <div th:if="${cota.reserved}" class="p-2 border text-muted small fst-italic">
+                                <i class="fa-solid fa-heart me-1" style="color: var(--accent-color);"></i>
+                                Contribuído por <strong th:text="${cota.reservedBy}">Alguém</strong>
+                            </div>
+
+                            <button th:unless="${cota.reserved}" class="btn btn-gold w-100" data-bs-toggle="modal" th:data-bs-target="'#modalGift' + ${cota.id}">
+                                Contribuir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" th:id="'modalGift' + ${cota.id}" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content p-4 rounded-0">
+                            <div class="modal-header border-0 pb-0">
+                                <h5 class="modal-title fw-bold" style="font-family: var(--title-font);" th:text="'Contribuir: ' + ${cota.name}"></h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <form action="/reservar" method="post">
+                                <div class="modal-body py-4">
+                                    <input type="hidden" name="giftId" th:value="${cota.id}">
+                                    <div class="mb-3">
+                                        <label class="form-label small text-uppercase fw-bold">Seu Nome Completo</label>
+                                        <input type="text" name="nome" class="form-control rounded-0" placeholder="Ex: Maria Silva" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small text-uppercase fw-bold">Mensagem para os Noivos</label>
+                                        <textarea name="mensagem" class="form-control rounded-0" rows="3" placeholder="Escreva uma mensagem carinhosa..."></textarea>
+                                    </div>
+                                    <div class="p-3 bg-light border text-center small text-muted">
+                                        Após confirmar, faça o envio via MB WAY para o número <strong>+351 9XX XXX XXX</strong>
+                                    </div>
+                                </div>
+                                <div class="modal-footer border-0 pt-0">
+                                    <button type="submit" class="btn btn-gold w-100">Confirmar Envio</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="rsvp" class="section-padding container">
+    <div class="mx-auto p-4 p-md-5 bg-white border shadow-sm" style="max-width: 650px;">
+        <h2 class="section-title mb-3">Confirmação de Presença</h2>
+        <p class="text-center text-muted small mb-4">Por favor, confirme a sua presença abaixo para organizarmos tudo ao pormenor.</p>
+
+        <form action="/rsvp" method="post" th:object="${newRsvp}">
+            <div class="mb-3">
+                <label class="form-label small text-uppercase fw-bold">Seu Nome Completo</label>
+                <input type="text" th:field="*{guestName}" class="form-control rounded-0" placeholder="Digite o seu nome" required>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label small text-uppercase fw-bold">Contacto / WhatsApp</label>
+                    <input type="text" th:field="*{phone}" class="form-control rounded-0" placeholder="+351 9XX XXX XXX" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small text-uppercase fw-bold">Número de Acompanhantes</label>
+                    <input type="number" th:field="*{companionsCount}" class="form-control rounded-0" min="0" value="0" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-gold w-100 mt-2">Confirmar Presença</button>
+        </form>
+    </div>
+</section>
+
+<footer class="text-center py-4 border-top text-muted small bg-white">
+    <p class="mb-0">Samuel & Emilly © 2026</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
